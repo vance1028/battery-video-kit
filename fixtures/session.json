@@ -1,0 +1,150 @@
+{
+  "devices": [
+    {
+      "id": "battery",
+      "wire": "binary",
+      "boot": 23,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "recorder",
+      "wire": "line",
+      "boot": 9,
+      "retained": 5,
+      "requests": 2
+    },
+    {
+      "id": "tablet-usb",
+      "wire": "binary",
+      "boot": 5,
+      "retained": 6,
+      "requests": 3
+    },
+    {
+      "id": "return-desk",
+      "wire": "line",
+      "boot": 6,
+      "retained": 4,
+      "requests": 1
+    }
+  ],
+  "parameters": {
+    "battery": {
+      "id": "P57",
+      "usedBy": "red",
+      "wh": 8,
+      "derateWatts": 11
+    },
+    "modes": {
+      "high": {
+        "watts": 14,
+        "flushSec": 20
+      },
+      "voice": {
+        "watts": 7,
+        "flushSec": 8
+      }
+    },
+    "current": {
+      "at": 30,
+      "recordMinimumThrough": 44,
+      "highPossibilityThrough": 51
+    },
+    "next": {
+      "team": "blue",
+      "plannedStart": 56,
+      "swapSec": 8,
+      "allowedLateThrough": 85
+    },
+    "transfer": {
+      "standbyMaxSeconds": 28,
+      "visibleOverlapSec": 3
+    }
+  },
+  "events": [
+    {
+      "at": 2,
+      "device": "battery",
+      "kind": "contract",
+      "body": {
+        "id": "P57",
+        "boot": 23,
+        "acceptedV": 9,
+        "maxA": 2,
+        "remainingWh": 8,
+        "since": 2
+      }
+    },
+    {
+      "at": 6,
+      "device": "recorder",
+      "kind": "recorder",
+      "body": {
+        "boot": 9,
+        "mode": "high",
+        "session": "r3",
+        "fragment": "r3-11",
+        "indexed": true
+      }
+    },
+    {
+      "at": 12,
+      "device": "return-desk",
+      "kind": "loan",
+      "body": {
+        "pack": "P57",
+        "team": "blue",
+        "phase": "requested",
+        "planned": 56
+      }
+    },
+    {
+      "at": 30,
+      "device": "battery",
+      "kind": "derate",
+      "body": {
+        "pack": "P57",
+        "localSmallPackWatts": 11,
+        "temperature": 51
+      }
+    },
+    {
+      "at": 37,
+      "device": "tablet-usb",
+      "kind": "contract",
+      "body": {
+        "id": "P57",
+        "boot": 5,
+        "acceptedV": 9,
+        "maxA": 2,
+        "remainingWh": 7,
+        "since": 37
+      }
+    },
+    {
+      "at": 41,
+      "device": "recorder",
+      "kind": "recorder",
+      "body": {
+        "boot": 9,
+        "mode": "voice",
+        "session": "r3",
+        "fragment": "r3-14",
+        "indexed": false
+      }
+    },
+    {
+      "at": 50,
+      "device": "recorder",
+      "kind": "commit",
+      "body": {
+        "media": "SD11",
+        "session": "r3",
+        "through": 44,
+        "indexDigest": "a13de",
+        "actualAt": 50
+      }
+    }
+  ]
+}
