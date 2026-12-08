@@ -1,0 +1,1444 @@
+{
+  "drill": "battery-video-kit-field-rehearsal",
+  "ranAt": "2026-12-08T07:46:00.866Z",
+  "scenarioClockEnd": 70,
+  "passed": 54,
+  "total": 54,
+  "checks": [
+    {
+      "name": "场景时钟推进到 30s",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "P57 接入上限取合同 9V×2A=18W",
+      "ok": true,
+      "detail": "contract 9V×2A@battery#23"
+    },
+    {
+      "name": "localSmallPackWatts=11 单独归因为备用小包 LOCAL-SMALL",
+      "ok": true,
+      "detail": "localSmallPackWatts=11W（备用小包，非 P57）"
+    },
+    {
+      "name": "51°C 超 50°C 限值收到降额通知，但事件未给 P57 新上限",
+      "ok": true,
+      "detail": "{\"tempC\":51,\"limitC\":50,\"at\":30,\"device\":\"battery\",\"overLimit\":true,\"deratedCapW\":null}"
+    },
+    {
+      "name": "r3 已录区间全部以 high 档结束于 through 30",
+      "ok": true,
+      "detail": "[{\"tier\":\"high\",\"from\":0,\"to\":30,\"seconds\":30,\"intervalIds\":[\"r3:r3-07:0-8\",\"r3:r3-11:8-20\",\"r3:r3-13:20-30\"],\"fragments\":[\"r3-07\",\"r3-11\",\"r3-13\"]}]"
+    },
+    {
+      "name": "借还台已有蓝组 P57 预约（planned=56）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UDP 话筒位经 listen 订阅在线",
+      "ok": true,
+      "detail": "{\"id\":\"mic-udp\",\"wire\":\"udp\",\"boot\":1,\"online\":true,\"lastPosition\":0,\"generations\":[{\"boot\":1,\"since\":0}]}"
+    },
+    {
+      "name": "紧急领取通知已入台账",
+      "ok": true,
+      "detail": "P57@blue"
+    },
+    {
+      "name": "方案A(HD)：最差合拢 51+20=71，保守换入 79（错过 56 约定 23s，仍在 85 宽限内余 6s）",
+      "ok": true,
+      "detail": "{\"nowAt\":30,\"recordTargetAt\":51,\"worstCaseCommitAt\":71,\"swapBudgetSec\":8,\"conservativeNextReadyAt\":79,\"plannedAppointmentAt\":56,\"allowedLateThrough\":85,\"vsPlannedSec\":23,\"vsAllowedLateSec\":6}"
+    },
+    {
+      "name": "方案B(voice)：最差合拢 44+8=52，保护原组最少 through=44",
+      "ok": true,
+      "detail": "{\"nowAt\":30,\"recordTargetAt\":44,\"worstCaseCommitAt\":52,\"swapBudgetSec\":8,\"conservativeNextReadyAt\":60,\"plannedAppointmentAt\":56,\"allowedLateThrough\":85,\"vsPlannedSec\":4,\"vsAllowedLateSec\":25}"
+    },
+    {
+      "name": "方案B 在功率/能量双闸门下现在即可承诺",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "方案A 功率虽够 18W，但超温后沿用旧合同额定做 HD 承诺被热流程闸门挡住（需新读回）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "建议选择按时收尾的 voice 路线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "决策时刻 P57 不可发给蓝组：旧组 r3 未合拢",
+      "ok": true,
+      "detail": "{\"kind\":\"power-pack\",\"id\":\"P57\",\"claimableBy\":\"blue\",\"ready\":false,\"allocatedTo\":\"red\",\"urgent\":true,\"appointmentAt\":56,\"reason\":\"旧组场次 r3 未证明全部区间索引提交，电池不能拔下\"}"
+    },
+    {
+      "name": "set-mode 命令收到设备 accepted 回执",
+      "ok": true,
+      "detail": "{\"acknowledged\":true,\"receipt\":{\"id\":\"cmd-mode-r3-voice-mxeeajm4\",\"device\":\"recorder\",\"boot\":9,\"type\":\"accepted\",\"at\":30,\"op\":\"set-mode\"}}"
+    },
+    {
+      "name": "请求已发但未读回：所需功率仍为已确认 high 的 14W",
+      "ok": true,
+      "detail": "{\"sessionId\":\"r3\",\"requestedMode\":\"voice\",\"confirmedMode\":\"high\",\"requiredWatts\":14,\"demandChanged\":false}"
+    },
+    {
+      "name": "台架 requests 日志确认真实收到带 id 的降码率请求",
+      "ok": true,
+      "detail": "cmd-mode-r3-voice-mxeeajm4"
+    },
+    {
+      "name": "台账中 requested/confirmed 分离，功率未提前改变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P57 有两个控制器代次的 V/I 确认（battery#23@2 与 tablet-usb#5@37）",
+      "ok": true,
+      "detail": "[\"battery#23\",\"tablet-usb#5\"]"
+    },
+    {
+      "name": "t=37 确认 P57 仍为 9V/2A=18W、剩余 7Wh（标记实际所属）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "按设备读回的实际转档，所需功率才改为 voice=7W",
+      "ok": true,
+      "detail": "readback voice@recorder#9 at=41"
+    },
+    {
+      "name": "同一场录像区间档位台账：high[0→30]、voice[30→44]",
+      "ok": true,
+      "detail": "high[0-30] voice[30-44]"
+    },
+    {
+      "name": "t=49 所有卡区间已出现且部分 indexed，但没有 commit 证明 → 仍不能认定索引合拢",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "服务经真实线路办理收尾：recorder 接受 finalize 命令",
+      "ok": true,
+      "detail": "cmd-recorder-1-mxeeajoj"
+    },
+    {
+      "name": "台架请求日志确认收尾命令到达编码器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "录音/视频/写卡三段各自工作态与最差收尾时间已台账",
+      "ok": true,
+      "detail": "{\"audio\":{\"state\":\"done\",\"worstTailSec\":2,\"updatedAt\":50},\"video\":{\"state\":\"flushed\",\"worstTailSec\":4,\"updatedAt\":50},\"card\":{\"state\":\"index-committed\",\"worstTailSec\":2,\"updatedAt\":50}}"
+    },
+    {
+      "name": "带 indexDigest 的提交证明最后索引已提交",
+      "ok": true,
+      "detail": "{\"media\":\"SD11\",\"session\":\"r3\",\"through\":44,\"indexDigest\":\"a13de\",\"actualAt\":50,\"observedAt\":50,\"boot\":9,\"device\":\"recorder\"}"
+    },
+    {
+      "name": "发布独立可读范围 [0→44]（依据 commit:a13de）",
+      "ok": true,
+      "detail": "[{\"from\":0,\"to\":44,\"session\":\"r3\",\"media\":\"SD11\",\"proof\":\"commit:a13de\",\"digest\":\"a13de\",\"committedAt\":50,\"independentlyReadable\":true}]"
+    },
+    {
+      "name": "实际收尾 6s 在 voice 最差尾部 8s 内（保守承诺 52s，余量 2s）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SD11 交割记录恰好一条（重复凭证幂等）",
+      "ok": true,
+      "detail": "[\"HO-1d0945fc\"]"
+    },
+    {
+      "name": "SD11 在索引提交+交割后才进入可领取/归档列表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "换电计划建立，重叠 3s 等于硬件允许上界",
+      "ok": true,
+      "detail": "{\"overlapStartAt\":50,\"overlapEndAt\":53}"
+    },
+    {
+      "name": "power-swap / loan-swap 命令均被替身接受",
+      "ok": true,
+      "detail": "[\"power-swap\",\"loan-swap\"]"
+    },
+    {
+      "name": "power.swap 按规则拒绝（OVERLAP_EXCEEDS_HARDWARE_BOUND）",
+      "ok": true,
+      "detail": "{\"code\":\"OVERLAP_EXCEEDS_HARDWARE_BOUND\",\"message\":\"OVERLAP_EXCEEDS_HARDWARE_BOUND: 请求重叠 9s > 硬件允许上界 3s\"}"
+    },
+    {
+      "name": "P57 唯一分配已转移给蓝组",
+      "ok": true,
+      "detail": "{\"pack\":\"P57\",\"team\":\"blue\",\"sessionId\":null,\"since\":56,\"status\":\"active\",\"transferredVia\":\"loan:connected\"}"
+    },
+    {
+      "name": "导演视图：P57 可由蓝组在 56 时点领取",
+      "ok": true,
+      "detail": "{\"kind\":\"power-pack\",\"id\":\"P57\",\"claimableBy\":\"blue\",\"ready\":true,\"capW\":18,\"basis\":\"contract 9V×2A@battery#23\",\"appointmentAt\":56,\"proof\":\"loan connected@56 + 分配已转移\",\"note\":\"电池已完成交接确认，可给该组领取；同一电池不会同时答应两组\"}"
+    },
+    {
+      "name": "power.swap 按规则拒绝（ALLOCATION_MISMATCH）",
+      "ok": true,
+      "detail": "{\"code\":\"ALLOCATION_MISMATCH\",\"message\":\"ALLOCATION_MISMATCH: P57 当前分配给 blue，不是 red\"}"
+    },
+    {
+      "name": "红组再次申领同一电池被标记冲突——服务不答应双方同时使用",
+      "ok": true,
+      "detail": "{\"byTeam\":\"blue\",\"sessionId\":null,\"sessionFinalized\":false,\"reason\":\"ALLOCATION_ACTIVE\"}"
+    },
+    {
+      "name": "下一场启动余量口径已显式给出且为正",
+      "ok": true,
+      "detail": "{\"appointment\":56,\"actualCommitAt\":50,\"worstCaseVoiceCommitAt\":52,\"exchangeWindowSec\":6,\"swapBudgetSec\":8,\"overlapBoundSec\":3,\"allowedLateThrough\":85,\"closureWorstCaseMargin\":2,\"appointmentHeadroomAfterActualCommit\":6,\"outerDeadlineMargin\":29}"
+    },
+    {
+      "name": "新场次开场规划通过（真实功率+能量+收尾能力）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "新场 HD 60s + 20s 最差写卡收尾 → 承诺结束 136s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "设备离线时组员来件先登记排队，不假装已接收",
+      "ok": true,
+      "detail": "queued-offline"
+    },
+    {
+      "name": "执行设备真实收到 card-intake 带卡来件命令",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SD12 真实接收+写入后取得一次实物卡交割，且记录有效配置/耐久/领取时代次 boot=2",
+      "ok": true,
+      "detail": "{\"id\":\"HO-9bca4843\",\"key\":\"SD12-blue-intake\",\"cardId\":\"SD12\",\"intakeId\":\"IN-8d113954\",\"sessionId\":\"b1\",\"fromTeam\":\"execution\",\"toTeam\":\"blue\",\"at\":56,\"observedAt\":56,\"device\":\"return-desk\",\"controllerBoot\":2,\"effectiveConfig\":{\"mode\":\"high\",\"session\":\"b1\",\"startAt\":56,\"codec\":\"h264\"},\"durability\":{\"card\":\"SD12\",\"cycles\":12,\"capacityGb\":256,\"tbwRatedGb\":600,\"tbwWrittenGb\":8},\"proof\":{\"kind\":\"card-handoff\",\"position\":6,\"boot\":6}}"
+    },
+    {
+      "name": "recorder-blue/SD12 可由蓝组领取，领取代次可追溯",
+      "ok": true,
+      "detail": "{\"kind\":\"recording-device\",\"id\":\"recorder-blue\",\"card\":\"SD12\",\"claimableBy\":\"blue\",\"ready\":true,\"handoffId\":\"HO-9bca4843\",\"startAt\":56,\"controllerGeneration\":2}"
+    },
+    {
+      "name": "旧控制器代次 boot=2 回读返回 gap，不能跨代次推断位置",
+      "ok": true,
+      "detail": "{\"gap\":true}"
+    },
+    {
+      "name": "补传核对通过：有效配置+耐久记录齐全",
+      "ok": true,
+      "detail": "{\"valid\":true,\"config\":true,\"durability\":true}"
+    },
+    {
+      "name": "补传标明领取当时控制器代次=2、当前代次=3，代次关系有效",
+      "ok": true,
+      "detail": "{\"claim\":2,\"current\":3}"
+    },
+    {
+      "name": "失电后只发布带提交摘要的旧范围 [0→12]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "卡上未合拢区间列为临时，保管端=recorder-card:SD13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手机可找回的音频临时片段标明保管端=tablet-usb",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不得静默假定 SD13 旧卡可拆/可交割",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P57 显式降额到 11W 后 high=14W 被功率闸门拒绝，旧 18W 仅留历史",
+      "ok": true,
+      "detail": "{\"ok\":false,\"requiredW\":14,\"capW\":11,\"marginW\":-3,\"basis\":\"thermal-derate 63°C>50°C\",\"thermalPending\":false,\"reason\":\"POWER_CAP_EXCEEDED\"}"
+    },
+    {
+      "name": "voice=7W 在 11W 降额能力下仍可完成清楚声音收尾",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "nextSessionMargin": {
+    "appointment": 56,
+    "actualCommitAt": 50,
+    "worstCaseVoiceCommitAt": 52,
+    "exchangeWindowSec": 6,
+    "swapBudgetSec": 8,
+    "overlapBoundSec": 3,
+    "allowedLateThrough": 85,
+    "closureWorstCaseMargin": 2,
+    "appointmentHeadroomAfterActualCommit": 6,
+    "outerDeadlineMargin": 29
+  },
+  "finalReport": {
+    "generatedAt": 70,
+    "policy": {
+      "tempLimitC": 50,
+      "modeSwitchWorstSec": 12,
+      "overlapMaxSec": 3,
+      "swapBudgetSec": 8,
+      "standbyMaxSec": 28,
+      "plannedNextStart": 56,
+      "allowedLateThrough": 85,
+      "minThrough": 44,
+      "hdThrough": 51,
+      "decisionAt": 30,
+      "nextTeam": "blue",
+      "primaryPack": "P57",
+      "tiers": {
+        "high": {
+          "label": "高清档",
+          "clarity": "hd",
+          "watts": 14,
+          "flushSec": 20,
+          "pipeline": {
+            "audio": 3,
+            "video": 12,
+            "card": 5
+          }
+        },
+        "voice": {
+          "label": "清楚声音档",
+          "clarity": "clear-audio",
+          "watts": 7,
+          "flushSec": 8,
+          "pipeline": {
+            "audio": 2,
+            "video": 4,
+            "card": 2
+          }
+        }
+      },
+      "energyReserveWh": 0,
+      "primaryPackWh": 8,
+      "smallPackCapW": 11
+    },
+    "devices": [
+      {
+        "id": "battery",
+        "wire": "binary",
+        "boot": 23,
+        "online": false,
+        "lastPosition": 4,
+        "generations": [
+          {
+            "boot": 23,
+            "since": 0
+          }
+        ]
+      },
+      {
+        "id": "recorder",
+        "wire": "line",
+        "boot": 9,
+        "online": false,
+        "lastPosition": 13,
+        "generations": [
+          {
+            "boot": 9,
+            "since": 0
+          }
+        ]
+      },
+      {
+        "id": "tablet-usb",
+        "wire": "binary",
+        "boot": 5,
+        "online": true,
+        "lastPosition": 2,
+        "generations": [
+          {
+            "boot": 5,
+            "since": 0
+          }
+        ]
+      },
+      {
+        "id": "return-desk",
+        "wire": "line",
+        "boot": 6,
+        "online": true,
+        "lastPosition": 6,
+        "generations": [
+          {
+            "boot": 6,
+            "since": 0
+          }
+        ]
+      },
+      {
+        "id": "recorder-blue",
+        "wire": "line",
+        "boot": 2,
+        "online": true,
+        "lastPosition": 0,
+        "generations": [
+          {
+            "boot": 2,
+            "since": 0
+          },
+          {
+            "boot": 3,
+            "since": 56
+          },
+          {
+            "boot": 2,
+            "since": 56,
+            "reason": "observation-boot-change"
+          }
+        ]
+      },
+      {
+        "id": "mic-udp",
+        "wire": "udp",
+        "boot": 1,
+        "online": true,
+        "lastPosition": 0,
+        "generations": [
+          {
+            "boot": 1,
+            "since": 0
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "P57",
+        "kind": "general",
+        "effectiveCapW": 18,
+        "capBasis": "contract 9V×2A@battery#23",
+        "energyWh": 6,
+        "thermal": {
+          "tempC": 51,
+          "limitC": 50,
+          "at": 30,
+          "device": "battery",
+          "overLimit": true,
+          "deratedCapW": null
+        },
+        "status": "connected",
+        "ownerTeam": "blue",
+        "combos": null,
+        "curveSummary": null,
+        "energyHistory": [
+          {
+            "at": 2,
+            "boot": 23,
+            "device": "battery",
+            "wh": 8
+          },
+          {
+            "at": 37,
+            "boot": 5,
+            "device": "tablet-usb",
+            "wh": 7
+          },
+          {
+            "at": 56,
+            "boot": 23,
+            "device": "battery",
+            "wh": 6
+          }
+        ],
+        "confirmations": [
+          {
+            "at": 2,
+            "boot": 23,
+            "device": "battery",
+            "v": 9,
+            "a": 2,
+            "remainingWh": 8,
+            "since": 2
+          },
+          {
+            "at": 37,
+            "boot": 5,
+            "device": "tablet-usb",
+            "v": 9,
+            "a": 2,
+            "remainingWh": 7,
+            "since": 37
+          },
+          {
+            "at": 56,
+            "boot": 23,
+            "device": "battery",
+            "v": 9,
+            "a": 2,
+            "remainingWh": 6,
+            "since": 56
+          }
+        ]
+      },
+      {
+        "id": "LOCAL-SMALL",
+        "kind": "small-backup",
+        "effectiveCapW": 11,
+        "capBasis": "localSmallPackWatts=11W（备用小包，非 P57）",
+        "energyWh": null,
+        "thermal": {
+          "tempC": 51,
+          "limitC": 50,
+          "at": 30,
+          "device": "battery",
+          "note": "与 P57 同柜的本地备用小包"
+        },
+        "status": "unknown",
+        "ownerTeam": null,
+        "combos": null,
+        "curveSummary": null,
+        "energyHistory": [],
+        "confirmations": []
+      },
+      {
+        "id": "P-FAULT",
+        "kind": "legacy",
+        "effectiveCapW": null,
+        "capBasis": "no-evidence",
+        "energyWh": null,
+        "thermal": null,
+        "status": "lost",
+        "ownerTeam": null,
+        "combos": null,
+        "curveSummary": null,
+        "energyHistory": [],
+        "confirmations": []
+      }
+    ],
+    "allocations": {
+      "P57": {
+        "pack": "P57",
+        "team": "blue",
+        "sessionId": null,
+        "since": 56,
+        "status": "active",
+        "transferredVia": "loan:connected"
+      }
+    },
+    "loans": [
+      {
+        "key": "P57@blue",
+        "pack": "P57",
+        "team": "blue",
+        "phase": "connected",
+        "planned": 56,
+        "urgent": false,
+        "at": 56,
+        "boot": 6,
+        "device": "return-desk",
+        "raw": {
+          "pack": "P57",
+          "team": "blue",
+          "phase": "connected",
+          "planned": 56
+        }
+      },
+      {
+        "key": "P57@red",
+        "pack": "P57",
+        "team": "red",
+        "phase": "claim-now",
+        "planned": null,
+        "urgent": true,
+        "at": 56,
+        "api": true,
+        "blocked": {
+          "byTeam": "blue",
+          "sessionId": null,
+          "sessionFinalized": false,
+          "reason": "ALLOCATION_ACTIVE"
+        }
+      }
+    ],
+    "sessions": [
+      {
+        "id": "r3",
+        "device": "recorder",
+        "cardId": "SD11",
+        "confirmedMode": "voice",
+        "requestedMode": "voice",
+        "requiredWatts": 7,
+        "demandBasis": "readback voice@recorder#9 at=41",
+        "tierRanges": [
+          {
+            "tier": "high",
+            "from": 0,
+            "to": 30,
+            "seconds": 30,
+            "intervalIds": [
+              "r3:r3-07:0-8",
+              "r3:r3-11:8-20",
+              "r3:r3-13:20-30"
+            ],
+            "fragments": [
+              "r3-07",
+              "r3-11",
+              "r3-13"
+            ]
+          },
+          {
+            "tier": "voice",
+            "from": 30,
+            "to": 44,
+            "seconds": 14,
+            "intervalIds": [
+              "r3:r3-14:30-42",
+              "r3:r3-15:42-44"
+            ],
+            "fragments": [
+              "r3-14",
+              "r3-15"
+            ]
+          }
+        ],
+        "intervals": [
+          {
+            "id": "r3:r3-07:0-8",
+            "session": "r3",
+            "fragment": "r3-07",
+            "from": 0,
+            "to": 8,
+            "tier": "high",
+            "indexed": true,
+            "state": "committed",
+            "custodian": null,
+            "at": 30,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "a13de",
+            "committedAt": 50
+          },
+          {
+            "id": "r3:r3-11:8-20",
+            "session": "r3",
+            "fragment": "r3-11",
+            "from": 8,
+            "to": 20,
+            "tier": "high",
+            "indexed": true,
+            "state": "committed",
+            "custodian": null,
+            "at": 30,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "a13de",
+            "committedAt": 50
+          },
+          {
+            "id": "r3:r3-13:20-30",
+            "session": "r3",
+            "fragment": "r3-13",
+            "from": 20,
+            "to": 30,
+            "tier": "high",
+            "indexed": false,
+            "state": "committed",
+            "custodian": null,
+            "at": 30,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "a13de",
+            "committedAt": 50
+          },
+          {
+            "id": "r3:r3-14:30-42",
+            "session": "r3",
+            "fragment": "r3-14",
+            "from": 30,
+            "to": 42,
+            "tier": "voice",
+            "indexed": false,
+            "state": "committed",
+            "custodian": null,
+            "at": 42,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "a13de",
+            "committedAt": 50
+          },
+          {
+            "id": "r3:r3-15:42-44",
+            "session": "r3",
+            "fragment": "r3-15",
+            "from": 42,
+            "to": 44,
+            "tier": "voice",
+            "indexed": false,
+            "state": "committed",
+            "custodian": null,
+            "at": 49,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "a13de",
+            "committedAt": 50
+          }
+        ],
+        "playableRanges": [
+          {
+            "from": 0,
+            "to": 44,
+            "session": "r3",
+            "media": "SD11",
+            "proof": "commit:a13de",
+            "digest": "a13de",
+            "committedAt": 50,
+            "independentlyReadable": true
+          }
+        ],
+        "temporaryClips": [],
+        "pipeline": {
+          "audio": {
+            "state": "done",
+            "worstTailSec": 2,
+            "updatedAt": 50
+          },
+          "video": {
+            "state": "flushed",
+            "worstTailSec": 4,
+            "updatedAt": 50
+          },
+          "card": {
+            "state": "index-committed",
+            "worstTailSec": 2,
+            "updatedAt": 50
+          }
+        },
+        "closedCommitted": true,
+        "fullyFinalized": true,
+        "committedThrough": 44,
+        "finalIndexDigest": "a13de",
+        "commits": [
+          {
+            "media": "SD11",
+            "session": "r3",
+            "through": 44,
+            "indexDigest": "a13de",
+            "actualAt": 50,
+            "observedAt": 50,
+            "boot": 9,
+            "device": "recorder"
+          }
+        ],
+        "conservativeCommitEndAt": 52
+      },
+      {
+        "id": "b1",
+        "device": "recorder-blue",
+        "cardId": "SD12",
+        "confirmedMode": "high",
+        "requestedMode": null,
+        "requiredWatts": 14,
+        "demandBasis": "readback high@recorder-blue#2 at=56",
+        "tierRanges": [
+          {
+            "tier": "high",
+            "from": 0,
+            "to": 12,
+            "seconds": 12,
+            "intervalIds": [
+              "b1:b1-1:0-10",
+              "b1:b1-bf:10-12"
+            ],
+            "fragments": [
+              "b1-1",
+              "b1-bf"
+            ]
+          }
+        ],
+        "intervals": [
+          {
+            "id": "b1:b1-1:0-10",
+            "session": "b1",
+            "fragment": "b1-1",
+            "from": 0,
+            "to": 10,
+            "tier": "high",
+            "indexed": false,
+            "state": "written",
+            "custodian": null,
+            "at": 56,
+            "boot": 2,
+            "device": "recorder-blue",
+            "provenance": "live"
+          },
+          {
+            "id": "b1:b1-bf:10-12",
+            "session": "b1",
+            "fragment": "b1-bf",
+            "from": 10,
+            "to": 12,
+            "tier": "high",
+            "indexed": false,
+            "state": "written",
+            "custodian": null,
+            "at": 56,
+            "boot": 2,
+            "device": "recorder-blue",
+            "provenance": "backfill:BF-b1250cf6"
+          }
+        ],
+        "playableRanges": [],
+        "temporaryClips": [],
+        "pipeline": {},
+        "closedCommitted": false,
+        "fullyFinalized": false,
+        "committedThrough": null,
+        "finalIndexDigest": null,
+        "commits": [],
+        "conservativeCommitEndAt": 64
+      },
+      {
+        "id": "r4",
+        "device": "recorder",
+        "cardId": "SD13",
+        "confirmedMode": null,
+        "requestedMode": null,
+        "requiredWatts": null,
+        "demandBasis": null,
+        "tierRanges": [
+          {
+            "tier": "high",
+            "from": 0,
+            "to": 26,
+            "seconds": 26,
+            "intervalIds": [
+              "r4:r4-1:0-12",
+              "r4:r4-2:12-26"
+            ],
+            "fragments": [
+              "r4-1",
+              "r4-2"
+            ]
+          }
+        ],
+        "intervals": [
+          {
+            "id": "r4:r4-1:0-12",
+            "session": "r4",
+            "fragment": "r4-1",
+            "from": 0,
+            "to": 12,
+            "tier": "high",
+            "indexed": true,
+            "state": "committed",
+            "custodian": null,
+            "at": 70,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live",
+            "digest": "r4-d1",
+            "committedAt": 71
+          },
+          {
+            "id": "r4:r4-2:12-26",
+            "session": "r4",
+            "fragment": "r4-2",
+            "from": 12,
+            "to": 26,
+            "tier": "high",
+            "indexed": false,
+            "state": "written",
+            "custodian": null,
+            "at": 70,
+            "boot": 9,
+            "device": "recorder",
+            "provenance": "live"
+          }
+        ],
+        "playableRanges": [
+          {
+            "from": 0,
+            "to": 12,
+            "session": "r4",
+            "media": "SD13",
+            "proof": "commit:r4-d1",
+            "digest": "r4-d1",
+            "committedAt": 71,
+            "independentlyReadable": true
+          }
+        ],
+        "temporaryClips": [
+          {
+            "id": "r4:r4-tmp9",
+            "fragment": "r4-tmp9",
+            "range": {
+              "from": 20,
+              "to": 26
+            },
+            "custodian": "tablet-usb",
+            "media": "audio-buffer",
+            "at": 70,
+            "device": "tablet-usb",
+            "boot": 5,
+            "recoverable": true
+          }
+        ],
+        "pipeline": {},
+        "closedCommitted": true,
+        "fullyFinalized": false,
+        "committedThrough": 12,
+        "finalIndexDigest": "r4-d1",
+        "commits": [
+          {
+            "media": "SD13",
+            "session": "r4",
+            "through": 12,
+            "indexDigest": "r4-d1",
+            "actualAt": 71,
+            "observedAt": 70,
+            "boot": 9,
+            "device": "recorder"
+          }
+        ],
+        "conservativeCommitEndAt": null
+      }
+    ],
+    "cards": [
+      {
+        "id": "SD11",
+        "state": "index-committed",
+        "durability": null,
+        "handedOver": true,
+        "session": "r3",
+        "committedThrough": 44,
+        "indexDigest": "a13de",
+        "committedAt": 50,
+        "handoffId": "HO-1d0945fc"
+      },
+      {
+        "id": "SD12",
+        "state": "unknown",
+        "durability": {
+          "card": "SD12",
+          "cycles": 12,
+          "capacityGb": 256,
+          "tbwRatedGb": 600,
+          "tbwWrittenGb": 8
+        },
+        "handedOver": true,
+        "handoffId": "HO-9bca4843"
+      },
+      {
+        "id": "SD13",
+        "state": "index-committed",
+        "durability": null,
+        "handedOver": false,
+        "slot": "SD",
+        "device": "recorder",
+        "session": "r4",
+        "committedThrough": 12,
+        "indexDigest": "r4-d1",
+        "committedAt": 71
+      }
+    ],
+    "swaps": [
+      {
+        "id": "SW-1e466487",
+        "pack": "P57",
+        "fromTeam": "red",
+        "toTeam": "blue",
+        "sessionId": "r3",
+        "at": 50,
+        "overlapSec": 3,
+        "overlapBoundSec": 3,
+        "swapBudgetSec": 8,
+        "status": "planned",
+        "window": {
+          "overlapStartAt": 50,
+          "overlapEndAt": 53
+        }
+      }
+    ],
+    "handoffs": [
+      {
+        "id": "HO-1d0945fc",
+        "key": "SD11-r3-red-desk",
+        "cardId": "SD11",
+        "intakeId": null,
+        "sessionId": "r3",
+        "fromTeam": "red",
+        "toTeam": "desk-archive",
+        "at": 50,
+        "observedAt": 50,
+        "device": "return-desk",
+        "controllerBoot": 9,
+        "effectiveConfig": {
+          "mode": "voice",
+          "session": "r3",
+          "indexDigest": "a13de",
+          "through": 44
+        },
+        "durability": {
+          "card": "SD11",
+          "cycles": 320,
+          "capacityGb": 128,
+          "tbwWrittenGb": 412
+        },
+        "proof": {
+          "kind": "card-handoff",
+          "position": 3,
+          "boot": 6
+        }
+      },
+      {
+        "id": "HO-9bca4843",
+        "key": "SD12-blue-intake",
+        "cardId": "SD12",
+        "intakeId": "IN-8d113954",
+        "sessionId": "b1",
+        "fromTeam": "execution",
+        "toTeam": "blue",
+        "at": 56,
+        "observedAt": 56,
+        "device": "return-desk",
+        "controllerBoot": 2,
+        "effectiveConfig": {
+          "mode": "high",
+          "session": "b1",
+          "startAt": 56,
+          "codec": "h264"
+        },
+        "durability": {
+          "card": "SD12",
+          "cycles": 12,
+          "capacityGb": 256,
+          "tbwRatedGb": 600,
+          "tbwWrittenGb": 8
+        },
+        "proof": {
+          "kind": "card-handoff",
+          "position": 6,
+          "boot": 6
+        }
+      }
+    ],
+    "intakes": [
+      {
+        "id": "IN-8d113954",
+        "deviceId": "recorder-blue",
+        "cardId": "SD12",
+        "team": "blue",
+        "startAt": 56,
+        "config": {
+          "mode": "high",
+          "session": "b1",
+          "codec": "h264"
+        },
+        "durability": {
+          "card": "SD12",
+          "cycles": 12,
+          "capacityGb": 256,
+          "tbwRatedGb": 600,
+          "tbwWrittenGb": 8
+        },
+        "status": "handed-over",
+        "createdAt": 56,
+        "flushedAt": 56,
+        "handoffId": "HO-9bca4843",
+        "receivedAt": 56,
+        "deviceBoot": 2
+      }
+    ],
+    "backfills": [
+      {
+        "id": "BF-b1250cf6",
+        "at": 56,
+        "observedAt": 56,
+        "device": "recorder-blue",
+        "reportedBoot": 2,
+        "currentBoot": 3,
+        "claimControllerGeneration": 2,
+        "effectiveConfig": {
+          "mode": "high",
+          "session": "b1",
+          "card": "SD12",
+          "startAt": 56,
+          "codec": "h264"
+        },
+        "durability": {
+          "card": "SD12",
+          "cycles": 12,
+          "capacityGb": 256,
+          "tbwRatedGb": 600,
+          "tbwWrittenGb": 8
+        },
+        "recordCount": 1,
+        "records": [
+          {
+            "kind": "segment",
+            "at": 56,
+            "body": {
+              "session": "b1",
+              "fragment": "b1-bf",
+              "fromThrough": 10,
+              "toThrough": 12,
+              "tier": "high",
+              "indexed": false,
+              "card": "SD12"
+            }
+          }
+        ],
+        "generationValid": true,
+        "configComplete": true,
+        "durabilityComplete": true,
+        "valid": true
+      }
+    ],
+    "claimable": [
+      {
+        "kind": "card",
+        "id": "SD11",
+        "claimableBy": "desk-archive",
+        "ready": true,
+        "handedOver": "HO-1d0945fc",
+        "handedTo": "desk-archive",
+        "controllerGeneration": 9
+      },
+      {
+        "kind": "card",
+        "id": "SD12",
+        "claimableBy": "blue",
+        "ready": true,
+        "handedOver": "HO-9bca4843",
+        "handedTo": "blue",
+        "controllerGeneration": 2
+      },
+      {
+        "kind": "card",
+        "id": "SD13",
+        "claimableBy": null,
+        "ready": false,
+        "session": "r4",
+        "reason": "卡 SD13 仍有未被最终提交覆盖的区间，不得拆卡"
+      },
+      {
+        "kind": "power-pack",
+        "id": "P57",
+        "claimableBy": "blue",
+        "ready": true,
+        "capW": 18,
+        "basis": "contract 9V×2A@battery#23",
+        "appointmentAt": 56,
+        "proof": "loan connected@56 + 分配已转移",
+        "note": "电池已完成交接确认，可给该组领取；同一电池不会同时答应两组"
+      },
+      {
+        "kind": "power-pack",
+        "id": "P57",
+        "claimableBy": "red",
+        "ready": false,
+        "allocatedTo": "blue",
+        "urgent": true,
+        "appointmentAt": 56,
+        "reason": "电池当前分配给 blue，该申领需先走换电交接"
+      },
+      {
+        "kind": "power-pack",
+        "id": "LOCAL-SMALL",
+        "claimableBy": "standby",
+        "ready": true,
+        "capW": 11,
+        "note": "备用小包，仅作低档位收尾/应急"
+      },
+      {
+        "kind": "recording-device",
+        "id": "recorder-blue",
+        "card": "SD12",
+        "claimableBy": "blue",
+        "ready": true,
+        "handoffId": "HO-9bca4843",
+        "startAt": 56,
+        "controllerGeneration": 2
+      }
+    ],
+    "alerts": [
+      {
+        "code": "THERMAL_NOTICE",
+        "message": "P57 温度 51°C（限值 50°C）收到降额通知；本包未给出新的输出上限，既有直接确认上限保留，但新高功率承诺需新的能力读回",
+        "at": 30,
+        "pack": "P57",
+        "tempC": 51,
+        "limitC": 50
+      },
+      {
+        "code": "POWER_OWNERSHIP_CONFLICT",
+        "message": "P57 合同报告归属 blue，但台账仍分配给 red",
+        "at": 56,
+        "pack": "P57",
+        "reportedTeam": "blue",
+        "allocatedTeam": "red"
+      },
+      {
+        "code": "CLAIM_BLOCKED",
+        "message": "red 领取 P57 被挡：仍分配给 blue",
+        "at": 56,
+        "byTeam": "blue",
+        "sessionId": null,
+        "sessionFinalized": false,
+        "reason": "ALLOCATION_ACTIVE"
+      },
+      {
+        "code": "DEVICE_OFFLINE",
+        "message": "设备 recorder-blue 离线（socket-close）",
+        "at": 56,
+        "device": "recorder-blue",
+        "boot": 2
+      },
+      {
+        "code": "DEVICE_OFFLINE",
+        "message": "设备 recorder-blue 离线（socket-close）",
+        "at": 56,
+        "device": "recorder-blue",
+        "boot": 2
+      },
+      {
+        "code": "POWER_LOSS",
+        "message": "电源 P-FAULT 突然失电（at=70）",
+        "at": 70,
+        "pack": "P-FAULT"
+      },
+      {
+        "code": "DEVICE_OFFLINE",
+        "message": "设备 battery 离线（socket-close）",
+        "at": 70,
+        "device": "battery",
+        "boot": 23
+      },
+      {
+        "code": "DEVICE_OFFLINE",
+        "message": "设备 recorder 离线（socket-close）",
+        "at": 70,
+        "device": "recorder",
+        "boot": 9
+      }
+    ],
+    "auditTail": [
+      {
+        "seq": 72,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 73,
+        "at": 56,
+        "level": "alert",
+        "message": "设备 recorder-blue 离线（socket-close）",
+        "code": "DEVICE_OFFLINE",
+        "device": "recorder-blue",
+        "boot": 2
+      },
+      {
+        "seq": 74,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 75,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 76,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 77,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 78,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 79,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 80,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 81,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 82,
+        "at": 56,
+        "level": "info",
+        "message": "设备 recorder-blue 进入新控制器代次 boot=3"
+      },
+      {
+        "seq": 83,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 84,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 1 段"
+      },
+      {
+        "seq": 86,
+        "at": 56,
+        "level": "info",
+        "message": "设备 recorder-blue 控制器代次变化 3 -> 2"
+      },
+      {
+        "seq": 88,
+        "at": 56,
+        "level": "info",
+        "message": "收到 recorder-blue 补传 BF-b1250cf6：有效配置=true，耐久=true，领取代次=2，当前代次=3，有效=true"
+      },
+      {
+        "seq": 89,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 90,
+        "at": 56,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 2 段"
+      },
+      {
+        "seq": 92,
+        "at": 70,
+        "level": "info",
+        "message": "卡槽 SD13 状态 inserted"
+      },
+      {
+        "seq": 95,
+        "at": 70,
+        "level": "info",
+        "message": "录像 r4 索引已提交：SD13 through=12 digest=r4-d1 actualAt=71"
+      },
+      {
+        "seq": 98,
+        "at": 70,
+        "level": "warn",
+        "message": "临时片段 r4-tmp9 可找回，保管端=tablet-usb",
+        "id": "r4:r4-tmp9",
+        "fragment": "r4-tmp9",
+        "range": {
+          "from": 20,
+          "to": 26
+        },
+        "custodian": "tablet-usb",
+        "media": "audio-buffer",
+        "device": "tablet-usb",
+        "boot": 5,
+        "recoverable": true
+      },
+      {
+        "seq": 100,
+        "at": 70,
+        "level": "alert",
+        "message": "电源 P-FAULT 突然失电（at=70）",
+        "code": "POWER_LOSS",
+        "pack": "P-FAULT"
+      },
+      {
+        "seq": 101,
+        "at": 70,
+        "level": "alert",
+        "message": "设备 battery 离线（socket-close）",
+        "code": "DEVICE_OFFLINE",
+        "device": "battery",
+        "boot": 23
+      },
+      {
+        "seq": 102,
+        "at": 70,
+        "level": "alert",
+        "message": "设备 recorder 离线（socket-close）",
+        "code": "DEVICE_OFFLINE",
+        "device": "recorder",
+        "boot": 9
+      },
+      {
+        "seq": 103,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 104,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 2 段"
+      },
+      {
+        "seq": 105,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 r4：可读 1 段，临时 2 段"
+      },
+      {
+        "seq": 106,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 r4：可读 1 段，临时 2 段"
+      },
+      {
+        "seq": 107,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 r3：可读 1 段，临时 0 段"
+      },
+      {
+        "seq": 108,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 b1：可读 0 段，临时 2 段"
+      },
+      {
+        "seq": 109,
+        "at": 70,
+        "level": "warn",
+        "message": "发布失电恢复范围 r4：可读 1 段，临时 2 段"
+      }
+    ]
+  }
+}

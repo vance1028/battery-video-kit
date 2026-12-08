@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "equipment": "node tools/equipment.mjs"
+    "equipment": "node tools/equipment.mjs",
+    "service": "node tools/service.mjs",
+    "drill": "node tools/drill.mjs"
   }
 }
